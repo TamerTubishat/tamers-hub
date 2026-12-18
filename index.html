@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Tamer's Hub</title>
+<meta name="description" content="تطبيقات من تامر للعائلة · Apps from Tamer, for the family">
+<meta property="og:title" content="Tamer's Hub">
+<meta property="og:description" content="تطبيقات من تامر للعائلة · Apps from Tamer, for the family">
+<meta property="og:image" content="https://tamertubishat.github.io/tamers-hub/icon.png">
+<link rel="icon" href="icon.png">
+<style>
+:root{--brand:#1f5e5b;--on:#fff;--page:#f4f7f5;--card:#fff;--ink:#17302e;--soft:#54696a}
+@media(prefers-color-scheme:dark){:root{--brand:#7cc7bf;--on:#0e2423;--page:#101a1a;--card:#1b2827;--ink:#eaf2f0;--soft:#a3b7b5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:18px/1.6 system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding:20px 20px 48px}
+#lang{display:block;margin-inline-start:auto;min-height:44px;padding:0 12px;border:0;background:none;color:var(--brand);font:inherit;cursor:pointer}
+.icon{display:block;width:104px;height:104px;border-radius:26px;margin:12px 0 16px}
+h1{margin:0;font-size:34px;line-height:1.2;color:var(--brand)}
+.tag{margin:4px 0 24px;color:var(--soft)}
+.get{display:block;padding:16px;border-radius:30px;background:var(--brand);color:var(--on);font-size:20px;font-weight:700;text-align:center;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid #f2a65a;outline-offset:3px}
+ol{margin:28px 0 0;padding:20px;padding-inline-start:44px;border-radius:18px;background:var(--card)}
+li+li{margin-top:12px}
+.note{color:var(--soft);font-size:16px}
+html[lang=en] .ar,html[lang=ar] .en,[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<button id="lang" type="button"><span class="en" lang="ar">العربية</span><span class="ar" lang="en">English</span></button>
+<img class="icon" src="icon.png" alt="">
+<h1>Tamer's Hub</h1>
+<p class="tag"><span class="en">Apps from Tamer, for the family</span><span class="ar">تطبيقات من تامر للعائلة</span></p>
+<p id="iphone" hidden><span class="en">This works on Android phones only, not on iPhone.</span><span class="ar">يعمل على هواتف أندرويد فقط، وليس على آيفون.</span></p>
+<a class="get" href="TamersHub.apk"><span class="en">Download</span><span class="ar">تنزيل</span></a>
+<ol class="en">
+<li>Tap <b>Download</b>, then open the file when it finishes.</li>
+<li>If the phone asks about installing from this source, allow it, go back and tap <b>Install</b>.</li>
+<li>Open <b>Tamer's Hub</b>. From now on, new apps and updates arrive there.</li>
+</ol>
+<ol class="ar">
+<li>اضغط <b>تنزيل</b>، ثم افتح الملف عندما ينتهي.</li>
+<li>إذا سأل الهاتف عن التثبيت من هذا المصدر، اسمح به ثم ارجع واضغط <b>تثبيت</b>.</li>
+<li>افتح <b>Tamer's Hub</b>. من الآن فصاعداً تصل التطبيقات الجديدة والتحديثات إليه.</li>
+</ol>
+<p class="note"><span class="en">You do this only once. If the phone blocks it, ask Tamer.</span><span class="ar">هذه الخطوات لمرة واحدة فقط. إذا منعها الهاتف، اسأل تامر.</span></p>
+</main>
+<script>
+const root = document.documentElement;
+function show(l) { root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr'; }
+show((navigator.language || '').startsWith('ar') ? 'ar' : 'en');
+document.getElementById('lang').onclick = () => show(root.lang === 'ar' ? 'en' : 'ar');
+document.getElementById('iphone').hidden = !/iPhone|iPad/.test(navigator.userAgent);
+</script>
+</body>
+</html>
